@@ -1,5 +1,5 @@
 // Garde le hub sur l'appareil pour l'ouvrir sans réseau.
-const C = "hub-maison-160a2325ec";
+const C = "hub-maison-a8cfd1c989";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-180.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(C).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== C && k.startsWith("hub-maison-")).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
